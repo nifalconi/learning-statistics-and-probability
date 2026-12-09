@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-means · Estadística sin miedo</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+<div class="layout">
+  <nav class="methods"></nav>
+  <main>
+    <h1>🧲 K-means</h1>
+    <p class="lead">
+      <span class="es">Encuentra grupos en tus datos sin que nadie le diga cuáles son.</span>
+      <span class="en">It finds groups in your data without anyone telling it what the groups are.</span>
+    </p>
+
+    <h2><span class="es">¿Cómo funciona?</span><span class="en">How does it work?</span></h2>
+    <p>
+      <span class="es">Imagina una mesa llena de bolitas de metal y unos cuantos imanes.</span>
+      <span class="en">Picture a table covered in little metal balls, plus a few magnets.</span>
+    </p>
+    <ol class="steps">
+      <li><span class="es"><b>Tiras los imanes</b> sobre la mesa, donde caigan.</span>
+          <span class="en"><b>Drop the magnets</b> on the table, wherever they land.</span></li>
+      <li><span class="es"><b>Cada bolita se va con el imán que tiene más cerca</b> y se pinta de su color. Así se forman los primeros grupos.</span>
+          <span class="en"><b>Each ball goes to its closest magnet</b> and takes its color. Those are your first groups.</span></li>
+      <li><span class="es"><b>Cada imán se mueve al centro de sus bolitas.</b></span>
+          <span class="en"><b>Each magnet moves to the middle of its balls.</b></span></li>
+      <li><span class="es"><b>Repites los pasos 2 y 3</b> hasta que ninguna bolita se cambie de imán. ¡Listo, esos son tus grupos!</span>
+          <span class="en"><b>Repeat steps 2 and 3</b> until no ball switches magnets. Done: those are your groups!</span></li>
+    </ol>
+
+    <h2><span class="es">¿Por qué funciona?</span><span class="en">Why does it work?</span></h2>
+    <p>
+      <span class="es">Cada vez que un imán se mueve al centro de sus bolitas, queda más cerca de ellas. Y cada vez que una bolita se cambia a un imán más cercano, también. O sea, en cada vuelta los grupos quedan <b>más apretados</b>, hasta que ya no se pueden apretar más y todo se queda quieto.</span>
+      <span class="en">Every time a magnet moves to the middle of its balls, it gets closer to them. Every time a ball switches to a closer magnet, the same thing happens. So each round the groups get <b>tighter</b>, until they can't get any tighter and everything stops moving.</span>
+    </p>
+    <div class="name-box">
+      <span class="es">🏷️ <b>¿Por qué se llama así?</b> <b>K</b> es la cantidad de imanes (grupos) que tú eliges. <b>Means</b> significa "promedios" en inglés: el centro al que camina cada imán es el promedio de sus bolitas.</span>
+      <span class="en">🏷️ <b>Why the name?</b> <b>K</b> is how many magnets (groups) you choose. <b>Means</b> are averages: the middle each magnet walks to is the average of its balls.</span>
+    </div>
+
+    <h2><span class="es">¿Cuándo usarlo y cuándo no?</span><span class="en">When to use it, and when not to</span></h2>
+    <div class="grid2">
+      <div class="card yes">
+        <h3>✅ <span class="es">Úsalo cuando…</span><span class="en">Use it when…</span></h3>
+        <ul class="es">
+          <li>Quieres descubrir grupos que nadie te dijo: tipos de clientes, estilos de canciones, tipos de jugadoras.</li>
+          <li>Tus datos son números (alturas, horas, puntajes…).</li>
+          <li>Tienes una idea de cuántos grupos buscar.</li>
+          <li>Los grupos son "manchas" redonditas y más o menos del mismo tamaño.</li>
+        </ul>
+        <ul class="en">
+          <li>You want to discover groups nobody told you about: types of customers, music styles, kinds of players.</li>
+          <li>Your data are numbers (heights, hours, scores…).</li>
+          <li>You have an idea of how many groups to look for.</li>
+          <li>The groups are roundish blobs of roughly similar size.</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>🚫 <span class="es">Mejor no, cuando…</span><span class="en">Better not, when…</span></h3>
+        <ul class="es">
+          <li>Los grupos tienen formas raras, como un anillo o una media luna: K-means los corta mal.</li>
+          <li>Hay datos muy raros y lejanos (outliers): se "roban" un imán.</li>
+          <li>Ya sabes a qué grupo pertenece cada dato y quieres predecirlo: para eso usa un árbol de decisión.</li>
+          <li>Ojo: <b>K-means siempre encuentra grupos</b>, aunque en verdad no existan. Tú tienes que mirar si tienen sentido.</li>
+        </ul>
+        <ul class="en">
+          <li>The groups have weird shapes, like a ring or a half-moon: K-means cuts them wrong.</li>
+          <li>There are very strange, far-away data points (outliers): they "steal" a magnet.</li>
+          <li>You already know each item's group and want to predict it: use a decision tree instead.</li>
+          <li>Careful: <b>K-means always finds groups</b>, even when there aren't any. You have to check that they make sense.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2><span class="es">⚠️ El punto débil: ¿dónde caen los imanes?</span><span class="en">⚠️ The weak spot: where do the magnets land?</span></h2>
+    <p>
+      <span class="es">Al principio los imanes caen al azar. Si tienes mala suerte y caen todos juntos, los grupos quedan mal. Por eso el computador lo corre unas <b>10 veces</b> con imanes distintos y se queda con el intento donde los grupos quedaron más apretados. Pruébalo abajo con el botón <b>😬 Mala suerte</b>.</span>
+      <span class="en">At the start the magnets land at random. If you're unlucky and they all land together, the groups come out wrong. That's why the computer runs it about <b>10 times</b> with different magnets and keeps the try where the groups are tightest. Try it below with the <b>😬 Bad luck</b> button.</span>
+    </p>
+
+    <h2><span class="es">🎮 Pruébalo</span><span class="en">🎮 Try it</span></h2>
+    <div class="lab">
+      <canvas id="c" width="760" height="420"></canvas>
+      <div class="bar">
+        <button id="tirar">🎲 <span class="es">Tirar imanes</span><span class="en">Drop magnets</span></button>
+        <button id="mala">😬 <span class="es">Mala suerte</span><span class="en">Bad luck</span></button>
+        <button id="paso"><span class="es">Paso</span><span class="en">Step</span></button>
+        <button id="auto" class="main"></button>
+        <button id="nuevas"><span class="es">Nuevas bolitas</span><span class="en">New balls</span></button>
+        <label><span class="es">Imanes (K)</span><span class="en">Magnets (K)</span> <input id="k" type="range" min="2" max="5" value="3"> <b id="kval">3</b></label>
+      </div>
+      <div class="status" id="estado"></div>
+      <div class="measure" id="medida"></div>
+    </div>
+
+    <h2><span class="es">🧪 Desafíos</span><span class="en">🧪 Challenges</span></h2>
+    <ul class="try es">
+      <li>Pon <b>K = 2</b>. Hay 3 montones de bolitas… ¿qué hace K-means?</li>
+      <li>Aprieta <b>😬 Mala suerte</b> varias veces. ¿Siempre queda mal? Mira el número de abajo: ¿es más grande o más chico que con buena suerte?</li>
+      <li>Toca la mesa y pon tú los 3 imanes en una esquina. ¿Llegan igual a los montones?</li>
+      <li>Pon <b>K = 5</b>. ¿Los grupos tienen sentido? (Recuerda: K-means siempre encuentra grupos.)</li>
+    </ul>
+    <ul class="try en">
+      <li>Set <b>K = 2</b>. There are 3 piles of balls… what does K-means do?</li>
+      <li>Press <b>😬 Bad luck</b> several times. Does it always go wrong? Check the number below: is it bigger or smaller than with good luck?</li>
+      <li>Click the table and put all 3 magnets in one corner yourself. Do they still reach the piles?</li>
+      <li>Set <b>K = 5</b>. Do the groups make sense? (Remember: K-means always finds groups.)</li>
+    </ul>
+  </main>
+</div>
+<footer><span class="es">Hecho con cariño para Niñas Pro</span><span class="en">Made with love for Niñas Pro</span></footer>
+
+<script src="assets/site.js?v=1"></script>
+<script>buildChrome('kmeans');</script>
+<script src="assets/kmeans.js?v=1"></script>
+</body>
+</html>
