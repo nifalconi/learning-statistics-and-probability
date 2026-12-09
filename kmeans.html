@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="es" data-lang="es">
+<html lang="es" data-lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K-means · Estadística sin miedo</title>
-<link rel="stylesheet" href="assets/style.css?v=1">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"</script>
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body>
 <div class="layout">
@@ -114,8 +115,8 @@
 </div>
 <footer><span class="es">Hecho con cariño para Niñas Pro</span><span class="en">Made with love for Niñas Pro</span></footer>
 
-<script src="assets/site.js?v=1"></script>
+<script src="assets/site.js?v=2"></script>
 <script>buildChrome('kmeans');</script>
-<script src="assets/kmeans.js?v=1"></script>
+<script src="assets/kmeans.js?v=2"></script>
 </body>
 </html>

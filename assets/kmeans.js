@@ -117,22 +117,23 @@ function pararAuto() { clearInterval(auto); auto = null; botonAuto(); }
 
 function dibujar() {
   ctx.clearRect(0, 0, W, H);
+  const gris = color('--dot'), tinta = color('--ink');
   for (const m of mags) { m.x += (m.tx - m.x) * 0.1; m.y += (m.ty - m.y) * 0.1; }
 
   // hilo de cada bolita a su imán
   ctx.lineWidth = 1;
   for (const p of pts) if (p.c >= 0) {
-    ctx.strokeStyle = COLORES[p.c] + '40';
+    ctx.strokeStyle = COLORES[p.c] + '55';
     ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mags[p.c].x, mags[p.c].y); ctx.stroke();
   }
   // bolitas
   for (const p of pts) {
-    ctx.fillStyle = p.c >= 0 ? COLORES[p.c] : '#b9b2cc';
+    ctx.fillStyle = p.c >= 0 ? COLORES[p.c] : gris;
     ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, 7); ctx.fill();
   }
   // imanes
   mags.forEach((m, i) => {
-    ctx.fillStyle = COLORES[i]; ctx.strokeStyle = '#2a2140'; ctx.lineWidth = 3;
+    ctx.fillStyle = COLORES[i]; ctx.strokeStyle = tinta; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(m.x, m.y, 17, 0, 7); ctx.fill(); ctx.stroke();
     ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('🧲', m.x, m.y + 1);

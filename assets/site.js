@@ -16,9 +16,20 @@ function setLang(l) {
   document.documentElement.dataset.lang = l;
   document.documentElement.lang = l;
   localStorage.setItem('lang', l);
-  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.querySelectorAll('.langs button[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === l));
   document.dispatchEvent(new CustomEvent('langchange', { detail: l }));
 }
+// tema: negro (dark) o blanco (light)
+function setTheme(x) {
+  document.documentElement.dataset.theme = x;
+  localStorage.setItem('theme', x);
+  const b = document.querySelector('.top .theme');
+  if (b) b.textContent = x === 'dark' ? '☀️' : '🌙';
+}
+function theme() { return document.documentElement.dataset.theme || 'dark'; }
+// lee un color del tema (para dibujar en el canvas)
+function color(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
 function lang() { return document.documentElement.dataset.lang; }
 // texto según idioma, para lo que escribe el JavaScript
 function t(es, en) { return lang() === 'en' ? en : es; }
@@ -30,9 +41,12 @@ function buildChrome(current) {
   top.className = 'top';
   top.innerHTML = `<a class="logo" href="index.html">📊 <span class="es">Estadística sin miedo</span><span class="en">Fearless Statistics</span></a>
     <div class="sp"></div>
+    <div class="langs"><button class="theme" title="Claro / oscuro">🌙</button></div>
     <div class="langs"><button data-l="es">Español</button> <button data-l="en">English</button></div>`;
   document.body.prepend(top);
-  top.querySelectorAll('.langs button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+  top.querySelectorAll('.langs button[data-l]').forEach(b => b.onclick = () => setLang(b.dataset.l));
+  top.querySelector('.theme').onclick = () => setTheme(theme() === 'dark' ? 'light' : 'dark');
+  setTheme(localStorage.getItem('theme') || 'dark');
 
   const nav = document.querySelector('nav.methods');
   if (nav) {
